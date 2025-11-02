@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button id="payButton">Price : R100</button>
+    <script>
+      document
+        .getElementById("payButton")
+        .addEventListener("click", async () => {
+          const url = "http://localhost:4000/checkout";
+          try {
+            const res = await fetch(url, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                email: "xuser0@gmail.com",
+                amount: 100,
+              }),
+            });
+            const data = await res.json();
+            console.log("paystack response:", data);
+            if (data?.data?.authorization_url) {
+              window.location.href = data.data.authorization_url;
+            } else {
+              alert("Payment initialization failed. Check console.");
+              console.error(data);
+            }
+          } catch (error) {
+            console.log(error);
+          }
+        });
+    </script>
+  </body>
+</html>
